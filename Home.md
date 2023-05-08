@@ -1,4 +1,4 @@
-Raspberry PI OS Lite installation
+## Raspberry PI OS Lite installation
 
 Download the imager tool from here: https://www.raspberrypi.com/software/
 
