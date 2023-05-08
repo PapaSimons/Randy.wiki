@@ -21,7 +21,14 @@ Click on the settings icon and then:
 
 Save the settings and then choose your sd card and write to it.
 
+## SSH into the device
+
 When the writing is done, you can take out your SD card and put it into your raspberry pi and power it up.
-If you have a screen and keyboard connected to the PI you will see the initial installation going on the pi and you can run the installation commands for Randy in there.
-If you don't have a screen and keyboard, you can use SSH to log into the raspberry pi, by finding your raspberry pi's IP address on the network device list (on your wifi router panel or on an app such as [Fing](https://play.google.com/store/apps/details?hl=en&id=com.overlook.android.fing)). 
-Then open terminal or putty and connect to pi@[pi ip address] (for example pi@192.168.86.86) and use 'raspberry' as the password.
+
+If you have a screen and keyboard connected to the PI:
+* you will see the initial installation going on the pi 
+* run the installation commands for Randy in there
+
+If you don't have a screen and keyboard you can use SSH to log into the raspberry pi
+* find your raspberry pi's IP address on the network device list (on your wifi router panel or on an app such as [Fing](https://play.google.com/store/apps/details?hl=en&id=com.overlook.android.fing)). 
+* Open terminal or putty and connect to pi@[pi ip address] (for example pi@192.168.86.86) and use 'raspberry' as the password.
