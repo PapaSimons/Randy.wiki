@@ -29,8 +29,76 @@ When the writing is done, you can take out your SD card and put it into your ras
 
 If you have a screen and keyboard connected to the PI:
 * you will see the initial installation going on the pi 
-* run the installation commands for Randy in there
+* run the installation commands for Randy from the readme in there
 
 If you don't have a screen and keyboard you can use SSH to log into the raspberry pi
 * find your raspberry pi's IP address on the network device list (on your wifi router panel or on an app such as [Fing](https://play.google.com/store/apps/details?hl=en&id=com.overlook.android.fing)). 
 * Open terminal or putty and connect to pi@[pi ip address] (for example pi@192.168.86.86) and use 'raspberry' as the password.
+
+## i2s DACs
+
+Most DACs will provide instructions on how to configure them, but if you don't find what you are looking for the general logic is as follows:
+
+Search for your DAC model [here](https://raw.githubusercontent.com/raspberrypi/firmware/master/boot/overlays/README) and look for the parameter called: dtoverlay=xx for example: dtoverlay=allo-boss2-dac-audio
+
+Then edit the rpi config file - /boot/config.txt
+```
+sudo nano /boot/config.txt
+//at the end of the file add
+dtparam=i2c_arm=on
+dtoverlay=xxxx
+//note - replace xxxx with your dac's param
+// save the file with ctrl-x and yes
+//reboot your pi
+sudo reboot now
+```
+Once you are back into the pi
+* Check if your DAC is set as primary by running the following command:
+```
+alsamixer
+```
+<img width="619" alt="image" src="https://github.com/PapaSimons/Randy/assets/344467/b2e407c0-e9b4-45bd-ba95-d7ca56a88116">
+Your DAC should appear on the top left side of the screen.
+
+If your DAC is not set as primary, you find where you card is positioned with the following command:
+```
+aplay -l
+```
+And then you can set the card to be picked up as primary by editing /etc/asound.conf
+```
+sudo nano /etc/asound.conf
+// replace the number 1s with your card number from aplay -l in the below
+defaults.pcm.card 1
+defaults.ctl.card 1
+// save the file with ctrl-x and yes
+//run alsamixer again to see if the dac is correct
+alsamixer
+```
+If everything is good, reboot again and check if Randy is working well and playing through your DAC.
+
+## Troubleshooting
+
+No sound:
+* Make sure your DAC is connected and powered properly, sometimes switching power supplies and even the power usb cable helps to resolve under-powering your PI
+
+* Check if your DAC is set as primary by running the following command:
+```
+alsamixer
+```
+<img width="619" alt="image" src="https://github.com/PapaSimons/Randy/assets/344467/b2e407c0-e9b4-45bd-ba95-d7ca56a88116">
+Your DAC should appear on the top left side of the screen.
+
+If your DAC is not set as primary, you find where you card is positioned with the following command:
+```
+aplay -l
+```
+And then you can set the card to be picked up as primary by editing /etc/asound.conf
+```
+sudo nano /etc/asound.conf
+// replace the number 1s with your card number from aplay -l in the below
+defaults.pcm.card 1
+defaults.ctl.card 1
+// save the file with ctrl-x and yes
+//run alsamixer again to see if the dac is correct
+alsamixer
+```
