@@ -58,6 +58,7 @@ Once you are back into the pi
 alsamixer
 ```
 <img width="619" alt="image" src="https://github.com/PapaSimons/Randy/assets/344467/b2e407c0-e9b4-45bd-ba95-d7ca56a88116">
+
 Your DAC should appear on the top left side of the screen.
 
 If your DAC is not set as primary, you find where you card is positioned with the following command:
@@ -86,6 +87,7 @@ No sound:
 alsamixer
 ```
 <img width="619" alt="image" src="https://github.com/PapaSimons/Randy/assets/344467/b2e407c0-e9b4-45bd-ba95-d7ca56a88116">
+
 Your DAC should appear on the top left side of the screen.
 
 If your DAC is not set as primary, you find where you card is positioned with the following command:
