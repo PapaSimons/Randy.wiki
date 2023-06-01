@@ -12,43 +12,55 @@ Library //ajaxnas02/Musid_Dev
 Make the mount directory:
 sudo mkdir /mnt/Music
 
-Install the following dependencies:
+Install the dependencies:
+
 `sudo apt-get install samba-common smbclient samba-common-bin smbclient cifs-utils`
 
 Test it out:
+
 `sudo mount -t cifs //ajaxnas02/Music_Dev /mnt/Music -o user=username,pass=SomeSecretPassword`
 
 Check:
-`username@randy:~ $ df -h |grep Music 
-//ajaxnas02/Music_Dev 14T 9.8T 3.6T 74% /mnt/Music`
+username@randy:~ $ df -h |grep Music 
+//ajaxnas02/Music_Dev 14T 9.8T 3.6T 74% /mnt/Music
 
 If all good:
+
 `sudo umount /mnt/Music`
 
 Automate to mount on boot:
 Create a credentials file to input for fstab and add two lines:
+
 `vi ~/.smbcredentials
+
 username=readOnlyUsernaneOnNAS
+
 password=SomeSecretPassword`
 
 Protect (set file permissions):
+
 `chmod 600 ~/.smbcredentials`
 
 Edit fstab and add the mount info to the end of the file:
+
 `sudo cp /etc/fstab ~/fstab.orig
+
 sudo vi /etc/fstab`
 
 SMB mount for Music library:
+
 `//ajaxnas02/Music_Dev /mnt/Music cifs credentials=/home/username/.smbcredentials 0 0`
 
 
 Test:
+
 `sudo mount -a`
 
 username@randy:~ $ df -h |grep Music
 //ajaxnas02/Music_Dev 14T 9.8T 3.6T 74% /mnt/Music
 
 If your all good... test that the mount comes back after a reboot:
+
 sudo shutdown -r now
 
 username@randy:~ $ df -h |grep Music
@@ -56,6 +68,7 @@ username@randy:~ $ df -h |grep Music
 
 
 Once your done and if your paranoid about security, clear history:
+
 username@randy:~ $ history |grep pass
 12 mount -t cifs user=username,pass=SomeSecretPassword //ajaxnas02/Music_Dev /mnt/Music
 15 sudo mount -t cifs //ajaxnas02/Music_Dev /mnt/Music -o user=username,pass=SomeSecretPassword
