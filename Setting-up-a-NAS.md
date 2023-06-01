@@ -69,11 +69,10 @@ username@randy:~ $ `df -h |grep Music`
 
 Once your done and if your paranoid about security, clear history:
 
-username@randy:~ $ 
-```history |grep pass
-12 mount -t cifs user=username,pass=SomeSecretPassword //ajaxnas02/Music_Dev /mnt/Music
-15 sudo mount -t cifs //ajaxnas02/Music_Dev /mnt/Music -o user=username,pass=SomeSecretPassword
-195 history |grep pass```
+username@randy:~ $ `history |grep pass`
+`12 mount -t cifs user=username,pass=SomeSecretPassword //ajaxnas02/Music_Dev /mnt/Music`
+`15 sudo mount -t cifs //ajaxnas02/Music_Dev /mnt/Music -o user=username,pass=SomeSecretPassword`
+`195 history |grep pass`
 
 username@randy:~ $`history -d 12 && history -d 15`
 
