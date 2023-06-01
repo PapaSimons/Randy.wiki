@@ -31,11 +31,12 @@ If all good:
 Automate to mount on boot:
 Create a credentials file to input for fstab and add two lines:
 
-`vi ~/.smbcredentials
+`vi ~/.smbcredentials`
 
-username=readOnlyUsernaneOnNAS
+`//add lines`
+`username=readOnlyUsernaneOnNAS`
 
-password=SomeSecretPassword`
+`password=SomeSecretPassword`
 
 Protect (set file permissions):
 
