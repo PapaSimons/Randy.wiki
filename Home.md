@@ -68,9 +68,15 @@ aplay -l
 And then you can set the card to be picked up as primary by editing /etc/asound.conf
 ```
 sudo nano /etc/asound.conf
+
 // replace the number 1s with your card number from aplay -l in the below
 defaults.pcm.card 1
 defaults.ctl.card 1
+pcm.!default {
+ type plug
+ slave.pcm hw
+}
+
 // save the file with ctrl-x and yes
 //run alsamixer again to see if the dac is correct
 alsamixer
