@@ -1,6 +1,7 @@
 ## **Notes:**
 
-* Recommend your NAS account is authenticated with RO privileges on the target NAS SMB share. Guest accounts are discouraged.
+* Recommend your NAS account is authenticated with RO privileges on the target NAS SMB share.
+Guest accounts are discouraged.
 * References used in this walkthrough need to be adjusted to suit your environment.
 * vi is mentioned as the editor as it is usually available on most systems.
 
