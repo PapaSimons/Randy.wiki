@@ -45,8 +45,8 @@ Edit fstab and add the mount info to the end of the file:
 `sudo cp /etc/fstab ~/fstab.orig`
 `sudo vi /etc/fstab`
 
-'# SMB mount for Music library:
-//YourServer/Music /media/MusicLibrary cifs _netdev,credentials=/home/randy/.smbcredentials 0 0`
+'# SMB mount for Music library:'
+'//YourServer/Music /media/MusicLibrary cifs _netdev,credentials=/home/randy/.smbcredentials 0 0`
 
 Reload the fstab to read-in changes
 `sudo systemctl daemon-reload`
