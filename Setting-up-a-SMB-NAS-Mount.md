@@ -6,10 +6,10 @@ Guest accounts are discouraged.
 * vi is mentioned as the editor as it is usually available on most systems.
 
 ### What you need:
-_SMB servername:_ YourServer or server.ip.address (ie - 192.168.0.5)
-_SMB sharename: _Music (ie - //YourServer/Music)
-_SMB NAS user:_ mediauser
-_SMB NAS password:_ ******
+SMB servername: YourServer or server.ip.address (ie - 192.168.0.5)
+SMB sharename: Music (ie - //YourServer/Music)
+SMB NAS user: mediauser
+SMB NAS password: ******
 
 
 ### Make the mount directory:
