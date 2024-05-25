@@ -24,7 +24,7 @@ Test:
 Check:
 username@randy:~ $ `df -h |grep Music`
 
-//YourServer/Music                   13T  7.8T  4.4T  65% /media/MusicLibrary
+_//YourServer/Music                   13T  7.8T  4.4T  65% /media/MusicLibrary_
 
 
 
@@ -54,14 +54,16 @@ Test:
 `sudo mount -a`
 
 username@randy:~ $ `df -h |grep Music`
-//YourServer/Music                   13T  7.8T  4.4T  65% /media/MusicLibrary
+
+_//YourServer/Music                   13T  7.8T  4.4T  65% /media/MusicLibrary_
 
 If your all good... test that the mount comes back after a reboot:
 `sudo shutdown -r now`
 
 Check that the new mountpoint is loaded automatically
 username@randy:~ $ `df -h |grep Music`
-//YourServer/Music                   13T  7.8T  4.4T  65% /media/MusicLibrary
+
+_//YourServer/Music                   13T  7.8T  4.4T  65% /media/MusicLibrary_
 
 
 Once your done and if your paranoid about security, clear history:
