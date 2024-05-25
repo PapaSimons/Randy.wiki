@@ -15,9 +15,11 @@ Make the mount directory:
 `sudo mkdir /media/MusicLibrary`
 
 ### Install some software to support SMB:
+
 `sudo apt-get install samba-common smbclient samba-common-bin smbclient cifs-utils -y`
 
 Test:
+
 `sudo mount -t cifs //YourServer/Music /media/MusicLibrary -o user=mediauser,pass=******`
 
 Check:
@@ -36,15 +38,18 @@ If all good:
 Create a credentials file to input for fstab and add two lines:
 
 `vi ~/.smbcredentials`
-username=mediauser
-password=******
+
+**username=mediauser**
+**password=********
 
 Protect:
+
 `chmod 600 ~/.smbcredentials`
 
 Edit fstab and add the mount info to the end of the file:
 
 `sudo cp /etc/fstab ~/fstab.orig`
+
 `sudo vi /etc/fstab`
 
 **# SMB mount for Music library:**
