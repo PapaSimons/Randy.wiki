@@ -33,6 +33,7 @@ If all good:
 
 ### Automate to mount on boot:
 Create a credentials file to input for fstab and add two lines:
+
 `vi ~/.smbcredentials`
 username=mediauser
 password=******
