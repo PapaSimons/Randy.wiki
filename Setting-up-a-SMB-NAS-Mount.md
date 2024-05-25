@@ -5,7 +5,7 @@ Guest accounts are discouraged.
 * References used in this walkthrough need to be adjusted to suit your environment.
 * vi is mentioned as the editor as it is usually available on most systems.
 
-What you need:
+###What you need:
 * SMB servername: YourServer or server.ip.address (ie - 192.168.0.5)
 * SMB sharename: Music (ie - //YourServer/Music)
 * SMB NAS user: mediauser
