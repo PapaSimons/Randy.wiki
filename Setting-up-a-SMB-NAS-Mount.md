@@ -5,7 +5,7 @@ Guest accounts are discouraged.
 * References used in this walkthrough need to be adjusted to suit your environment.
 * vi is mentioned as the editor as it is usually available on most systems.
 
-###What you need:
+### What you need:
 * SMB servername: YourServer or server.ip.address (ie - 192.168.0.5)
 * SMB sharename: Music (ie - //YourServer/Music)
 * SMB NAS user: mediauser
@@ -15,7 +15,7 @@ Guest accounts are discouraged.
 Make the mount directory:
 `sudo mkdir /media/MusicLibrary`
 
-Install some software to support SMB:
+### Install some software to support SMB:
 `sudo apt-get install samba-common smbclient samba-common-bin smbclient cifs-utils -y`
 
 Test:
@@ -30,7 +30,7 @@ username@randy:~ $ `df -h |grep Music`
 If all good:
 `sudo umount /media/MusicLibrary`
 
-Automate to mount on boot:
+### Automate to mount on boot:
 Create a credentials file to input for fstab and add two lines:
 `vi ~/.smbcredentials`
 username=mediauser
@@ -43,8 +43,8 @@ Edit fstab and add the mount info to the end of the file:
 `sudo cp /etc/fstab ~/fstab.orig`
 `sudo vi /etc/fstab`
 
-# SMB mount for Music library:
-`//YourServer/Music /media/MusicLibrary cifs _netdev,credentials=/home/randy/.smbcredentials 0 0`
+'# SMB mount for Music library:
+//YourServer/Music /media/MusicLibrary cifs _netdev,credentials=/home/randy/.smbcredentials 0 0`
 
 Reload the fstab to read-in changes
 `sudo systemctl daemon-reload`
