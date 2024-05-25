@@ -13,10 +13,10 @@
 
 ### Create the local mount point directory
 Make the mount directory:
-    `sudo mkdir /media/MusicLibrary`
+`sudo mkdir /media/MusicLibrary`
 
 ### Install some software to support SMB:
-    `sudo apt-get install samba-common smbclient samba-common-bin smbclient cifs-utils -y`
+`sudo apt-get install samba-common smbclient samba-common-bin smbclient cifs-utils -y`
 
 Test:
 `sudo mount -t cifs //YourServer/Music /media/MusicLibrary -o user=mediauser,pass=******`
