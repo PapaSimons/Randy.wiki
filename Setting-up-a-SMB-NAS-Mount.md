@@ -11,6 +11,7 @@
 * SMB NAS password: ******
 
 
+### Create the local mount point directory
 Make the mount directory:
 `sudo mkdir /media/MusicLibrary`
 
